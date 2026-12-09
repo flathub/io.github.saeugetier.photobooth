@@ -46,6 +46,7 @@
             "buildsystem": "cmake-ninja",
             "builddir": true,
             "config-opts": [
+                "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
                 "-DBUILD_TESTS=OFF",
                 "-DBUILD_PERF_TESTS=OFF",
                 "-DBUILD_DOCS=OFF",
