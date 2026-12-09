@@ -3,10 +3,12 @@
     "runtime": "org.kde.Platform",
     "runtime-version": "6.9",
     "sdk": "org.kde.Sdk",
+    "command": "qtbooth",
     "sdk-extensions": [
         "org.freedesktop.Sdk.Extension.golang"
     ],
-    "build-options": {
+    "build-options":
+    {
         "append-path": "/usr/lib/sdk/golang/bin",
         "env": {
             "GOPATH": "/app/go",
@@ -14,7 +16,7 @@
         },
         "strip": true
     },
-    "command": "qtbooth",
+    "appstream-compose": false,
     "finish-args": [
         "--share=ipc",
         "--share=network",
@@ -24,6 +26,7 @@
         "--filesystem=/run/media",
         "--filesystem=/mnt",
         "--filesystem=/run/udev:ro",
+        "--filesystem=/sys/firmware/devicetree/base:ro",
         "--socket=fallback-x11",
         "--socket=wayland"
     ],
@@ -235,7 +238,8 @@
                 "-DNCNN_BUILD_EXAMPLES=OFF",
                 "-DNCNN_BUILD_TOOLS=OFF",
                 "-DNCNN_BUILD_BENCHMARK=OFF",
-                "-DNCNN_SHARED_LIB=ON"
+                "-DNCNN_SHARED_LIB=ON",
+                "-DCMAKE_INSTALL_LIBDIR=lib"
             ],
             "sources": [
                 {
@@ -251,7 +255,7 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.qt.io/official_releases/qt/6.9/6.9.3/submodules/qtvirtualkeyboard-everywhere-src-6.9.3.tar.xz",
+                    "url": "https://download.qt.io/archive/qt/6.9/6.9.3/submodules/qtvirtualkeyboard-everywhere-src-6.9.3.tar.xz",
                     "sha256": "a1a0d5c91c9e7fe608867718c152272feae8560d920effa59c2c84b6dd415534"
                 }
             ],
@@ -284,14 +288,15 @@
                 "mkdir -p ${FLATPAK_DEST}/share/models",
                 "install -Dm644 *.onnx ${FLATPAK_DEST}/share/models/",
                 "install -Dm644 coco.names ${FLATPAK_DEST}/share/models/",
+                "for f in *.rknn; do [ -e \"$f\" ] && install -Dm644 \"$f\" ${FLATPAK_DEST}/share/models/ || true; done",
                 "for d in *_model; do cp -r \"$d\" ${FLATPAK_DEST}/share/models/; done",
                 "for d in *_model_320; do cp -r \"$d\" ${FLATPAK_DEST}/share/models/; done"
             ],
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://github.com/saeugetier/photobooth-model-zoo/releases/download/v0.2.0/yolo-models-v0.2.0.tar.gz",
-                    "sha256": "b76a6927f40c889d0e24a8e063f9c74125bf7349764957951fc8ae94a3e12f87"
+                    "url": "https://github.com/saeugetier/photobooth-model-zoo/releases/download/v0.3.2/yolo-models-v0.3.2.tar.gz",
+                    "sha256": "3c04ed1d2ed1e863c03e34144fa357facf0796e8ba4d13cb4f2b9a98d4b8f056"
                 }
             ]
         },
@@ -339,6 +344,23 @@
                     "type": "git",
                     "url": "https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git",
                     "tag": "v2.2.1"
+                }
+            ]
+        },
+        {
+            "name": "rknn-toolkit2",
+            "only-arches": ["aarch64"],
+            "buildsystem": "simple",
+            "build-commands": [
+                "install -Dm755 rknpu2/runtime/Linux/librknn_api/aarch64/librknnrt.so ${FLATPAK_DEST}/lib/librknnrt.so",
+                "install -Dm644 rknpu2/runtime/Linux/librknn_api/include/rknn_api.h ${FLATPAK_DEST}/include/rknn_api.h"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://github.com/airockchip/rknn-toolkit2.git",
+                    "tag": "v2.3.2",
+                    "commit": "42aa1d426c0a9e0869b6374edba009f7208a1926"
                 }
             ]
         },
