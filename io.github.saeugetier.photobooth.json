@@ -16,7 +16,6 @@
         },
         "strip": true
     },
-    "appstream-compose": false,
     "finish-args": [
         "--share=ipc",
         "--share=network",
