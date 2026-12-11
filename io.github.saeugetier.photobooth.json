@@ -382,8 +382,8 @@
                 {
                     "type": "git",
                     "url": "https://github.com/saeugetier/photobooth",
-                    "commit": "5ddc4d554f505e86db4b920a26236eeb77b5e63e",
-                    "tag": "v0.9.1"
+                    "commit": "1df8519db1e98c72e7931b5bc97e2e78f88ea533",
+                    "tag": "v0.9.2"
                 }
             ]
         }
